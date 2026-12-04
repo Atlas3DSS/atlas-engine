@@ -1,8 +1,8 @@
 # Atlas Engine
 
-> **Primary engine:** For Ampere (RTX 3090 `sm_86`), Ada (RTX 4090 `sm_89`), and Blackwell (`sm_120a`), our primary Inkling-2-Mini engine is now **[Atlas3DSS/atlas-ingine](https://github.com/Atlas3DSS/atlas-ingine)** (Apache-2.0 fork of `satellitedown/ingine`: up to `213 tok/s` on 3090, `278 tok/s` on 4090, `554 tok/s` on Blackwell, native vision, Elastic `ATLAS2`/`ATLAS3` MoE, and OpenAI JSON mode). Use this repository (`Atlas3DSS/atlas-engine`) for MIT `llama.cpp` / GGUF serving or SM75+ GPUs.
+> **Primary engine:** For Ampere (RTX 3090 `sm_86`), Ada (RTX 4090 `sm_89`), and Blackwell (`sm_120a`), our primary Inkling-2-Mini engine is now **[Atlas3DSS/atlas-ingine](https://github.com/Atlas3DSS/atlas-ingine)** (Apache-2.0 fork of `satellitedown/ingine`: `220.15 tok/s` on RTX 3090, `484.63` chat / `618.00` code tok/s on RTX 5090 with the `9 GB` pack, `460.6 tok/s` single-request chat on RTX PRO 6000 Blackwell; per-row settings and external baselines are tabulated in `Atlas3DSS/atlas-ingine`). Use this repository (`Atlas3DSS/atlas-engine`) for MIT `llama.cpp` / GGUF serving or SM75+ GPUs.
 
-MIT-licensed CUDA inference engine for **Inkling-2-Mini** (built on [`llama.cpp`](docs/UPSTREAM_LLAMA_CPP_README.md) and [`realugbun/llama.cpp:inkling2-speed`](https://github.com/realugbun/llama.cpp)), with a standalone **verified ledger** continual-memory library and guide in [`ledger/`](ledger/README.md).
+MIT-licensed CUDA inference engine for **Inkling-2-Mini** (built on [`llama.cpp`](docs/UPSTREAM_LLAMA_CPP_README.md) and [`realugbun/llama.cpp:inkling2-speed`](https://github.com/realugbun/llama.cpp) at base commit `2eb2530`), with a standalone **verified ledger** continual-memory library and guide in [`ledger/`](ledger/README.md).
 
 ## Changes over upstream
 
@@ -16,7 +16,9 @@ All five changes are submitted upstream to `realugbun/llama.cpp`:
 
 ## 196K benchmarks
 
-Four cold long-document prompts (`112K-195K` tokens, 3 repeats each = 12 runs, full 3-pass depth, plus multi-slot KV-hole check W5):
+Four cold long-document prompts (`112K-195K` tokens, 3 repeats each = 12 runs, full 3-pass depth, plus multi-slot KV-hole check W5).
+
+*Baseline scope note: these rows report individual Atlas Engine + DSpark measurements across GPU SKUs only (`0` external engine baseline rows are tabulated in this table; multi-engine comparisons against `>= 2` external repositories live in `Atlas3DSS/atlas-ingine`).*
 
 | GPU / Setup | `-ub` | `token_embd` | Exact Answers | Prefill (tok/s) | Decode (tok/s) | Mean Total (s) | Peak VRAM |
 |---|---:|---|---:|---:|---:|---:|---:|
@@ -44,9 +46,11 @@ On variable-loop weights (`varloop-Q4_0`, RTX 4090, `-c 4096`, no DSpark):
 
 [`ledger/`](ledger/README.md) provides a zero-dependency standalone SQLite **Verified Ledger** ([`ledger/verified_ledger.py`](ledger/verified_ledger.py)) with a guide and runnable example for building and updating your own domain ledgers (host-verified facts, winners, error-repair rules, and drift invalidation) against either `atlas-ingine` or `atlas-engine`.
 
-Loop-tiered BF16-sourced GGUFs (`7.90-12.60 GiB`) and full eval JSONs are on Hugging Face: [`Atlas3D/Inkling-2-Mini-Atlas-Elastic-GGUF`](https://huggingface.co/Atlas3D/Inkling-2-Mini-Atlas-Elastic-GGUF).
+Loop-tiered BF16-sourced GGUFs (`7.90-12.60 GiB`, Apache-2.0) and full eval JSONs are on Hugging Face: [`Atlas3D/Inkling-2-Mini-Atlas-Elastic-GGUF`](https://huggingface.co/Atlas3D/Inkling-2-Mini-Atlas-Elastic-GGUF) (pinned revision `25b3aa5f5d6e99cd6a037b32b4ce13f3a1ab2705`).
 
-CL-Bench `database_exploration` dev split (`--parallel 5`, Hybrid FP8 KV, 0 HTTP errors, 0% `no_answer`):
+CL-Bench `database_exploration` dev split (`--parallel 5`, Hybrid FP8 KV, 0 HTTP errors, 0% `no_answer`).
+
+*Baseline scope note: these rows report internal quant-ladder and Bare vs. +Verified Ledger paired ablations on Atlas Engine (`0` external engine baseline rows are included in this table).*
 
 | Quant | Size / Peak 64K VRAM | 64-ch KLD vs BF16 | Bare Score / Acc | +Verified Ledger Score / Acc | Queries (Bare -> +Ledger) |
 |---|---:|---:|---:|---:|---:|
@@ -94,5 +98,5 @@ Omit `-ot "token_embd.weight=CPU"` on 32+ GB GPUs.
 ## License and credits
 
 - MIT License ([LICENSE](LICENSE)).
-- Built on [`ggml-org/llama.cpp`](https://github.com/ggml-org/llama.cpp) and [`realugbun/llama.cpp`](https://github.com/realugbun/llama.cpp) (`inkling2-speed`).
-- Inkling-2-Mini by Thinking Machines Lab. Reference numbers for `project-maya` (`Maya v1.1.73`, Apache 2.0) were measured externally; no Maya kernel code is included.
+- Built on [`ggml-org/llama.cpp`](https://github.com/ggml-org/llama.cpp) and [`realugbun/llama.cpp`](https://github.com/realugbun/llama.cpp) (`inkling2-speed`, base commit `2eb2530`, imported in `atlas-engine` commit `04b56d7eb86a`).
+- Inkling-2-Mini by Thinking Machines Lab (base upstream checkpoint revision is not pinned inside tracked files of this repository; elastic GGUF quantizations are pinned at `Atlas3D/Inkling-2-Mini-Atlas-Elastic-GGUF@25b3aa5f5d6e99cd6a037b32b4ce13f3a1ab2705`, Apache-2.0). Reference numbers for `project-maya` (`Maya v1.1.73`, Apache 2.0) were measured externally; no Maya kernel code is included.
