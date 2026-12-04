@@ -6,7 +6,7 @@
 > op chains run as fused CUDA kernels (`ggml/src/ggml-cuda/inkling2.cu`). Build it the usual way (`-DGGML_CUDA=ON`);
 > nothing needs to be enabled at runtime, and other models are unaffected.
 >
-> ![Inkling 2 Mini, upstream vs fork, RTX 5060 Ti](media/inkling2-speed-5060ti.png)
+> ![Inkling 2 Mini, upstream vs fork, RTX 5060 Ti](../media/inkling2-speed-5060ti.png)
 >
 > RTX 5060 Ti 16 GB, Inkling-2-Mini-UD-IQ1_S, `llama-bench -fa 1 -ngl 99`, f16 KV, tokens/s:
 >
@@ -20,7 +20,7 @@
 > | 48K | 270 | 1108 (4.1x) | 46.4 | 63.6 (+37%) |
 > | 64K (`-ub 256`) | 222 | 902 (4.1x) | 42.9 | 58.8 (+37%) |
 >
-> ![Inkling 2 Mini, upstream vs fork, Tesla V100](media/inkling2-speed-v100.png)
+> ![Inkling 2 Mini, upstream vs fork, Tesla V100](../media/inkling2-speed-v100.png)
 >
 > Tesla V100 32 GB, Inkling-2-Mini-UD-Q4_K_XL, `llama-bench -fa 1 -ngl 99`, f16 KV, tokens/s:
 >
@@ -93,9 +93,9 @@ irm https://llama.app/install.ps1 | iex
 ```
 
 - Visit https://llama.app and follow the instructions
-- Run with Docker - see our [Docker documentation](docs/docker.md)
+- Run with Docker - see our [Docker documentation](docker.md)
 - Download pre-built binaries from the [releases page](https://github.com/ggml-org/llama.cpp/releases)
-- Build from source by cloning this repository - check out [our build guide](docs/build.md)
+- Build from source by cloning this repository - check out [our build guide](build.md)
 
 Once installed:
 
@@ -124,32 +124,32 @@ llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF
 
 #### Tools
 
-- [cli](tools/cli/README.md)
-- [completion](tools/completion/README.md)
-- [server](tools/server/README.md)
-- [Text-to-speech (TTS) models](docs/multimodal/tts.md)
-- [GBNF grammars](grammars/README.md)
+- [cli](../tools/cli/README.md)
+- [completion](../tools/completion/README.md)
+- [server](../tools/server/README.md)
+- [Text-to-speech (TTS) models](multimodal/tts.md)
+- [GBNF grammars](../grammars/README.md)
 
 #### Development
 
-- [How to build](docs/build.md)
-- [Running on Docker](docs/docker.md)
-- [Build on Android](docs/android.md)
-- [Multi-GPU usage](docs/multi-gpu.md)
-- [Performance troubleshooting](docs/development/token_generation_performance_tips.md)
+- [How to build](build.md)
+- [Running on Docker](docker.md)
+- [Build on Android](android.md)
+- [Multi-GPU usage](multi-gpu.md)
+- [Performance troubleshooting](development/token_generation_performance_tips.md)
 - [GGML tips & tricks](https://github.com/ggml-org/llama.cpp/wiki/GGML-Tips-&-Tricks)
-- [XCFramework](docs/xcframework.md)
-- [Completions](docs/completions.md)
-- [Models](docs/models.md)
-- [Release process](docs/release.md)
+- [XCFramework](xcframework.md)
+- [Completions](completions.md)
+- [Models](models.md)
+- [Release process](release.md)
 
 ## Contributing
 
 - Contributors can open PRs
 - Collaborators will be invited based on contributions
 - Maintainers can push to branches in the `llama.cpp` repo and merge PRs into the `master` branch
-- Any help with managing issues, PRs and projects is very appreciated!
-- Read the [CONTRIBUTING.md](CONTRIBUTING.md) for more information
+- Any help with managing issues, PRs, and projects is appreciated.
+- Read the [CONTRIBUTING.md](../CONTRIBUTING.md) for more information
 
 ## Acknowledgements
 
