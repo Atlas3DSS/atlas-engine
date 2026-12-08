@@ -96,3 +96,7 @@ Omit `-ot "token_embd.weight=CPU"` on 32+ GB GPUs.
 - MIT License ([LICENSE](LICENSE)).
 - Built on [`ggml-org/llama.cpp`](https://github.com/ggml-org/llama.cpp) and [`realugbun/llama.cpp`](https://github.com/realugbun/llama.cpp) (`inkling2-speed`).
 - Inkling-2-Mini by Thinking Machines Lab. Reference numbers for `project-maya` (`Maya v1.1.73`, Apache 2.0) were measured externally; no Maya kernel code is included.
+
+---
+
+*Open frontier questions & prior-art calls: [nulspec.com/questions](https://nulspec.com/questions/) · Minimal Viable Corpus v1.1 (`btih:6bb952396faccd6d30d9b3e5b76d51b30582cc0b`) — pointers to earlier work or concrete counterexamples are welcome.*
